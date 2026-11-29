@@ -16,5 +16,12 @@ NODE_PID=($!)
 while [[ ! -r log/server.log ]]; do
 	sleep 1;
 done
-tail -F log/server.log
+
+(
+	#while [[ -n $(ps h $NODE_PID) ]]; do
+	while true; do
+		truncate -s 50M log/server.log;
+		sleep 60
+	done
+) & tail -F log/server.log
 
